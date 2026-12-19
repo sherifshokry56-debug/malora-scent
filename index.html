@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALORA SCENT</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--p:#e91e63;--ps:#fce4ec;--bg:#f7f7f7;--b:#1a1a1a;--g:#767676;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--b);overflow-x:hidden}
+.top{background:var(--b);color:var(--w);text-align:center;font-size:13px;padding:7px;font-weight:600}
+.top span{color:#ff80ab;font-weight:800;letter-spacing:1px}
+header{background:var(--w);padding:12px 5%;position:sticky;top:0;z-index:100;box-shadow:0 2px 15px rgba(233,30,99,.08);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.l-ico{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#e91e63,#ff80ab);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;box-shadow:0 4px 10px rgba(233,30,99,.3);transition:.3s}
+.logo:hover .l-ico{transform:rotate(-10deg) scale(1.08)}
+.l-txt{display:flex;flex-direction:column;line-height:1}
+.l-m{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;letter-spacing:2.5px}
+.l-s{font-family:'Playfair Display',serif;font-size:11px;font-weight:700;letter-spacing:5px;color:var(--p);margin-top:3px;text-align:center}
+.s-box{flex:1;max-width:480px;display:flex;border:2px solid var(--b);border-radius:6px;background:var(--w);position:relative}
+.s-box:focus-within{border-color:var(--p)}
+.s-box input{flex:1;border:none;padding:8px 14px;font-size:14px;outline:none}
+.s-box button{background:var(--b);color:var(--w);border:none;padding:0 18px;cursor:pointer;font-weight:700}
+.s-box button:hover{background:var(--p)}
+.sug{position:absolute;top:105%;right:0;left:0;background:#fff;border:1px solid #ddd;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.15);max-height:260px;overflow-y:auto;z-index:150;display:none}
+.sug-i{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #f2f2f2;cursor:pointer}
+.sug-i:hover{background:var(--ps)}
+.c-btn{background:var(--p);color:var(--w);border:none;padding:9px 18px;border-radius:6px;font-weight:700;cursor:pointer;transition:.2s}
+.c-btn:hover{background:#c2185b;transform:translateY(-2px)}
+.adm{display:none;background:#111;color:#fff;padding:12px;text-align:center;position:sticky;top:64px;z-index:99}
+.adm button{background:#25D366;color:#fff;border:none;padding:7px 15px;border-radius:4px;font-weight:700;cursor:pointer;margin:3px}
+.ban{max-width:1240px;margin:18px auto;padding:0 15px}
+.ban-in{background:linear-gradient(120deg,#fce4ec 0%,#f8bbd0 50%,#f48fb1 100%);border-radius:10px;padding:35px 25px;text-align:center}
+.bdg{background:var(--b);color:var(--w);display:inline-block;padding:3px 12px;font-size:12px;font-weight:800;margin-bottom:10px;border-radius:20px}
+.ban-in h1{font-size:28px;font-weight:900;margin-bottom:6px}
+.cats{max-width:900px;margin:25px auto;padding:0 15px;display:flex;justify-content:center;gap:25px;flex-wrap:wrap}
+.cat{text-align:center;cursor:pointer;transition:.25s;width:95px}
+.cat:hover{transform:translateY(-4px)}
+.c-img{width:82px;height:82px;border-radius:50%;margin:0 auto 8px;border:2.5px solid transparent;padding:3px;background:var(--w);box-shadow:0 4px 12px rgba(0,0,0,.08);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:28px;transition:.3s}
+.c-img img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cat.active .c-img{border-color:var(--p);box-shadow:0 4px 15px rgba(233,30,99,.3)}
+.cat span{font-size:13px;font-weight:700}
+.cat.active span{color:var(--p)}
+.sec-t{max-width:1240px;margin:10px auto 15px;padding:0 15px;font-size:20px;font-weight:800;display:flex;justify-content:space-between}
+.grid{max-width:1240px;margin:0 auto;padding:0 15px 50px;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{background:var(--w);border-radius:8px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.1)}
+.tag{position:absolute;top:10px;right:10px;background:var(--p);color:var(--w);font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;z-index:2}
+.i-wrap{overflow:hidden;height:260px;background:var(--ps)}
+.p-img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card:hover .p-img{transform:scale(1.08)}
+.p-inf{padding:12px}
+.p-tit{font-size:14px;color:#333;font-weight:700;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.p-prc{font-size:17px;font-weight:900;color:var(--p)}
+.add{background:var(--w);color:var(--b);border:1.5px solid var(--b);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.add:hover{background:var(--p);border-color:var(--p);color:var(--w)}
+.e-box{background:#fff0f5;padding:8px;border-top:1px dashed var(--p);margin-top:8px;border-radius:6px}
+.e-box input,.e-box select{width:100%;padding:5px;margin-bottom:5px;border:1px solid #ccc;border-radius:4px;font-size:12px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--b);color:var(--w);padding:10px 24px;border-radius:30px;font-size:14px;font-weight:700;z-index:300;opacity:0;transition:.35s}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);justify-content:flex-end;z-index:200}
+.m-con{background:var(--w);width:100%;max-width:400px;height:100%;padding:20px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.m-hed{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px}
+.cls{background:none;border:none;font-size:26px;cursor:pointer}
+.c-it{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f1f1;font-size:14px}
+.rem{color:var(--p);background:none;border:none;cursor:pointer;font-weight:700}
+.tot{font-size:19px;font-weight:900;text-align:center;margin:15px 0}
+.inp{width:100%;padding:9px;margin-bottom:8px;border:1px solid #ddd;border-radius:6px;font-size:13px}
+.wa{width:100%;background:var(--b);color:var(--w);border:none;padding:13px;border-radius:6px;font-size:15px;font-weight:800;cursor:pointer}
+.wa:hover{background:var(--p)}
+footer{background:var(--w);text-align:center;padding:25px;color:var(--g);font-size:13px;border-top:1px solid #eee}
+.trg{background:none;border:none;color:#ccc;font-size:11px;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top">عروض <span>MALORA SCENT</span> الحصرية | برفانات أوريجينال 100% • بيجامات • إكسسوارات</div>
+<header>
+<div class="logo" onclick="flt('all',document.querySelector('.cat'))"><div class="l-ico">✨</div><div class="l-txt"><span class="l-m">MALORA</span><span class="l-s">SCENT</span></div></div>
+<div class="s-box"><input type="text" id="q" placeholder="ابحثي عن برفان، بيجامة، أو رقم المنتج..." onkeyup="srch()"><button onclick="srch()">بحث</button><div class="sug" id="sug"></div></div>
+<button class="c-btn" onclick="tog()">حقيبة التسوق (<span id="cnt">0</span>)</button>
+</header>
+<div class="adm" id="adm"><span>لوحة التحكم (الأدمن) | </span><button onclick="addN()">+ إضافة منتج</button><button onclick="exp()">حفظ وتحميل الموقع المحدث</button></div>
+<section class="ban"><div class="ban-in"><div class="bdg">تشكيلة 2026 الجديدة</div><h1>تألقي بأرقى إطلالة مع MALORA SCENT</h1><p>اختاري ما يناسبك واطلبي مباشرة عبر واتساب</p></div></section>
+<div class="cats">
+<div class="cat active" onclick="flt('all',this)"><div class="c-img">✨</div><span>الكل</span></div>
+<div class="cat" onclick="flt('perfumes',this)"><div class="c-img"><img src="P (43).jpeg" onerror="this.parentElement.innerHTML='🌸'"></div><span>برفانات أوريجينال</span></div>
+<div class="cat" onclick="flt('pajamas',this)"><div class="c-img"><img src="P (1).jpeg" onerror="this.parentElement.innerHTML='👚'"></div><span>بيجامات</span></div>
+<div class="cat" onclick="flt('accessories',this)"><div class="c-img"><img src="P (179).jpeg" onerror="this.parentElement.innerHTML='💍'"></div><span>إكسسوارات</span></div>
+</div>
+<div class="sec-t"><span>مختارات لكِ</span><span id="icnt" style="font-size:13px;color:var(--g);font-weight:600"></span></div>
+<main class="grid" id="grd"></main>
+<div class="toast" id="tst">تمت الإضافة لحقيبة التسوق ✨</div>
+<div class="modal" id="mod"><div class="m-con"><div><div class="m-hed"><h3>حقيبة التسوق</h3><button class="cls" onclick="tog()">&times;</button></div><div id="cit" style="margin-top:10px"></div></div><div><div class="tot">الإجمالي: <span id="tot">0</span> ج.م</div><input type="text" id="cn" class="inp" placeholder="الاسم بالكامل"><input type="text" id="cp" class="inp" placeholder="رقم الموبايل"><input type="text" id="ca" class="inp" placeholder="العنوان بالتفصيل"><button class="wa" onclick="wa()">إتمام الطلب عبر واتساب</button></div></div></div>
+<footer><p>جميع الحقوق محفوظة &copy; 2026 متجر MALORA SCENT</p><button class="trg" onclick="enAdm()">إدارة المتجر</button></footer>
+<script>
+const PASS = "1228";
+let isAdm = false;
+let curF = 'all';
+let cart = new Array();
+let prods = new Array();
+
+for (let i = 1; i <= 265; i++) {
+  let c = "perfumes";
+  let cn = "برفانات أوريجينال";
+  let tp = "برفان";
+  let pr = 1000;
+  if (i <= 42) {
+    c = "pajamas";
+    cn = "بيجامات";
+    tp = "بيجامة";
+    pr = 550;
+  } else if (i >= 179) {
+    c = "accessories";
+    cn = "إكسسوارات";
+    tp = "إكسسوار";
+    pr = 250;
+  }
+  prods.push({
+    id: i,
+    name: tp + " #" + i,
+    category: c,
+    categoryName: cn,
+    price: pr,
+    image: "P (" + i + ").jpeg"
+  });
+}
+
+function enAdm() {
+  const p = prompt("أدخل الرقم السري لإدارة المتجر:");
+  if (p === PASS) {
+    isAdm = true;
+    document.getElementById('adm').style.display = 'block';
+    rnd(curF);
+  } else if (p !== null) {
+    alert("الرقم السري غير صحيح!");
+  }
+}
+
+function upd(id, f, v) {
+  const p = prods.find(x => x.id === id);
+  if (!p) return;
+  if (f === 'price') p.price = Number(v);
+  if (f === 'name') p.name = v;
+  if (f === 'image') p.image = v;
+  if (f === 'category') {
+    p.category = v;
+    p.categoryName = v === 'perfumes' ? 'برفانات أوريجينال' : (v === 'pajamas' ? 'بيجامات' : 'إكسسوارات');
+  }
+}
+
+function addN() {
+  const n = prods.length + 1;
+  prods.unshift({
+    id: n,
+    name: "Malora #" + n,
+    category: "perfumes",
+    categoryName: "برفانات أوريجينال",
+    price: 500,
+    image: "P (" + n + ").jpeg"
+  });
+  rnd(curF);
+}
+
+function exp() {
+  isAdm = false;
+  document.getElementById('adm').style.display = 'none';
+  rnd('all');
+  let h = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const regex = new RegExp("let prods = new Array\\(\\);[\\s\\S]*?function enAdm");
+  h = h.replace(regex, "let prods = " + JSON.stringify(prods) + ";\nfunction enAdm");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([h], { type: "text/html;charset=utf-8" }));
+  a.download = "index.html";
+  a.click();
+  alert("تم تحميل ملف index.html المحدث!");
+}
+
+function srch() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const sb = document.getElementById('sug');
+  rnd(curF, q);
+  if (!q) {
+    sb.style.display = 'none';
+    return;
+  }
+  const m = prods.filter(p => p.name.toLowerCase().includes(q) || String(p.id) === q).slice(0, 8);
+  if (!m.length) {
+    sb.style.display = 'none';
+    return;
+  }
+  sb.innerHTML = m.map(x => '<div class="sug-i" onclick="sel(\'' + x.name + '\')"><img src="' + x.image + '" style="width:36px;height:36px;object-fit:cover;border-radius:4px" onerror="this.style.display=\'none\'"><div><div style="font-size:13px;font-weight:700">' + x.name + '</div><div style="font-size:12px;color:#e91e63;font-weight:800">' + x.price + ' ج.م</div></div></div>').join('');
+  sb.style.display = 'block';
+}
+
+function sel(n) {
+  document.getElementById('q').value = n;
+  document.getElementById('sug').style.display = 'none';
+  rnd('all', n.toLowerCase());
+}
+
+function rnd(f = 'all', q = '') {
+  curF = f;
+  const g = document.getElementById('grd');
+  g.innerHTML = '';
+  let fl = f === 'all' ? prods : prods.filter(p => p.category === f);
+  if (q) fl = fl.filter(p => p.name.toLowerCase().includes(q) || String(p.id) === q);
+  document.getElementById('icnt').innerText = fl.length + " منتج";
+  fl.forEach(p => {
+    let a = '';
+    if (isAdm) {
+      a = '<div class="e-box"><input type="text" value="' + p.name + '" onchange="upd(' + p.id + ',\'name\',this.value)"><input type="number" value="' + p.price + '" onchange="upd(' + p.id + ',\'price\',this.value)"><input type="text" value="' + p.image + '" onchange="upd(' + p.id + ',\'image\',this.value)"><select onchange="upd(' + p.id + ',\'category\',this.value)"><option value="perfumes"' + (p.category === 'perfumes' ? ' selected' : '') + '>برفانات أوريجينال</option><option value="pajamas"' + (p.category === 'pajamas' ? ' selected' : '') + '>بيجامات</option><option value="accessories"' + (p.category === 'accessories' ? ' selected' : '') + '>إكسسوارات</option></select></div>';
+    }
+    g.innerHTML += '<div class="card"><span class="tag">جديد</span><div class="i-wrap"><img src="' + p.image + '" alt="' + p.name + '" class="p-img" onerror="this.style.display=\'none\'"></div><div class="p-inf"><div class="p-tit">' + p.name + '</div><div class="p-row"><span class="p-prc">' + p.price + ' ج.م</span><button class="add" onclick="addC(' + p.id + ')">+ أضف</button></div>' + a + '</div></div>';
+  });
+}
+
+function flt(c, el) {
+  document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  rnd(c, document.getElementById('q').value.toLowerCase());
+}
+
+function addC(id) {
+  cart.push(prods.find(p => p.id === id));
+  updC();
+  const t = document.getElementById('tst');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function remC(i) {
+  cart.splice(i, 1);
+  updC();
+}
+
+function updC() {
+  document.getElementById('cnt').innerText = cart.length;
+  const c = document.getElementById('cit');
+  c.innerHTML = '';
+  let t = 0;
+  cart.forEach((x, i) => {
+    t += x.price;
+    c.innerHTML += '<div class="c-it"><div><strong>' + x.name + '</strong><br><small>' + x.price + ' ج.م</small></div><button class="rem" onclick="remC(' + i + ')">حذف</button></div>';
+  });
+  document.getElementById('tot').innerText = t;
+}
+
+function tog() {
+  const m = document.getElementById('mod');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+
+function wa() {
+  if (!cart.length) {
+    alert("حقيبة التسوق فارغة!");
+    return;
+  }
+  var n = document.getElementById('cn').value;
+  var p = document.getElementById('cp').value;
+  var a = document.getElementById('ca').value;
+  var m = "أهلاً MALORA SCENT، طلب جديد:%0A";
+  if (n) m += "الاسم: " + n + "%0A";
+  if (p) m += "الموبايل: " + p + "%0A";
+  if (a) m += "العنوان: " + a + "%0A";
+  m += "%0Aالمنتجات:%0A";
+  var t = 0;
+  for (var i = 0; i < cart.length; i++) {
+    m += "- " + cart[i].name + " (" + cart[i].price + " ج.م)%0A";
+    t += cart[i].price;
+  }
+  m += "%0Aالإجمالي: " + t + " ج.م";
+  window.open("https://" + "wa.me/201067501245?text=" + m, "_blank");
+}
+
+rnd();
+</script>
+</body>
+</html>
